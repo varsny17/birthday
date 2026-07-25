@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🌸 Vintage · Annis Birthday</title>
+    <!-- Google Fonts & vintage vibe -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (free) for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #f5efe6;
+        background-image: radial-gradient(
+          circle at 20% 30%,
+          #faf3eb 0%,
+          #ede4d8 100%
+        );
+        min-height: 100vh;
+        padding: 2rem 1rem;
+        font-family: "Quicksand", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .vintage-card {
+        max-width: 1100px;
+        width: 100%;
+        background: #fcf8f2;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M20 20 L80 20 L80 80 L20 80 Z" fill="none" stroke="%23dccfc4" stroke-width="0.6" opacity="0.4"/><circle cx="50" cy="50" r="18" fill="none" stroke="%23dccfc4" stroke-width="0.5" opacity="0.3"/></svg>');
+        box-shadow:
+          0 20px 40px rgba(0, 0, 0, 0.08),
+          0 8px 20px rgba(90, 70, 60, 0.12);
+        border-radius: 48px 48px 32px 32px;
+        padding: 2rem 2rem 2.5rem;
+        border: 1px solid #efe4d8;
+        transition: all 0.2s;
+        backdrop-filter: blur(1px);
+      }
+
+      /* vintage header */
+      .header {
+        text-align: center;
+        border-bottom: 2px dashed #dacfc1;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+
+      .header h1 {
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 3.2rem;
+        letter-spacing: 2px;
+        color: #5a4036;
+        text-shadow: 2px 2px 0 #ede0d2;
+        margin-bottom: 0.2rem;
+      }
+
+      .header h1 i {
+        color: #b48d7a;
+        font-size: 2.8rem;
+        margin: 0 0.4rem;
+      }
+
+      .header .sub {
+        font-family: "Playfair Display", italic;
+        font-size: 1.2rem;
+        color: #876b5b;
+        background: #ede0d2;
+        display: inline-block;
+        padding: 0.3rem 2rem;
+        border-radius: 40px;
+        letter-spacing: 1px;
+        box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8);
+      }
+
+      .header .sub i {
+        margin-right: 8px;
+        color: #b48d7a;
+      }
+
+      /* firebase status */
+      .firebase-badge {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        margin: 1rem 0 0.2rem;
+        font-size: 0.95rem;
+        color: #6b5a4e;
+        background: #f1e7dd;
+        padding: 0.4rem 1.6rem;
+        border-radius: 50px;
+        width: fit-content;
+        margin-left: auto;
+        margin-right: auto;
+        border: 1px solid #ddd0c2;
+        font-weight: 400;
+      }
+
+      .firebase-badge i {
+        color: #b48d7a;
+      }
+
+      .firebase-badge .fa-check-circle {
+        color: #7d9b76;
+      }
+
+      /* gallery grid – vintage polaroid style */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem 1.5rem;
+        margin: 2.5rem 0 2rem;
+      }
+
+      .polaroid {
+        background: #fcf9f5;
+        padding: 1rem 1rem 1.8rem;
+        box-shadow:
+          0 12px 24px -8px rgba(80, 60, 50, 0.15),
+          0 4px 8px rgba(0, 0, 0, 0.03);
+        border-radius: 12px 12px 20px 20px;
+        transform: rotate(var(--rot, 0deg));
+        transition: all 0.25s ease;
+        border: 1px solid #ebe0d4;
+        backdrop-filter: blur(2px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .polaroid:hover {
+        transform: rotate(0deg) scale(1.02);
+        box-shadow: 0 20px 32px -12px rgba(70, 50, 40, 0.25);
+        border-color: #dac2b2;
+      }
+
+      .polaroid:nth-child(odd) {
+        --rot: -1.5deg;
+      }
+      .polaroid:nth-child(even) {
+        --rot: 1.8deg;
+      }
+      .polaroid:nth-child(3n) {
+        --rot: 2.2deg;
+      }
+      .polaroid:nth-child(5n) {
+        --rot: -2deg;
+      }
+
+      .polaroid img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 8px 8px 6px 6px;
+        background: #f0e4d8;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        transition: 0.2s;
+        border: 1px solid #e2d3c6;
+      }
+
+      .polaroid .caption {
+        margin-top: 0.8rem;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 400;
+        color: #4c3d33;
+        font-size: 0.9rem;
+        letter-spacing: 0.3px;
+        background: #f5ede4;
+        padding: 0.25rem 0.8rem;
+        border-radius: 40px;
+        display: inline-block;
+        border: 1px solid #ddd0c2;
+      }
+
+      .polaroid .caption i {
+        margin-right: 6px;
+        color: #b48d7a;
+        font-size: 0.8rem;
+      }
+
+      /* upload area – vintage style */
+      .upload-section {
+        background: #f3eae1;
+        border-radius: 60px 60px 40px 40px;
+        padding: 1.8rem 1.5rem 2rem;
+        margin-top: 1.8rem;
+        border: 1px solid #e2d3c4;
+        box-shadow:
+          inset 0 2px 6px rgba(255, 245, 235, 0.8),
+          0 8px 12px rgba(80, 60, 50, 0.06);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .upload-section label {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: #4f3b2f;
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .upload-section label i {
+        color: #b48d7a;
+      }
+
+      .upload-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        width: 100%;
+        max-width: 500px;
+      }
+
+      .upload-row input[type="file"] {
+        background: #fcf8f2;
+        border: 1px solid #dacfc1;
+        padding: 0.6rem 1rem;
+        border-radius: 60px;
+        font-size: 0.9rem;
+        color: #3f3229;
+        width: 200px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .upload-row input[type="file"]:hover {
+        border-color: #b48d7a;
+        background: #fffcf7;
+      }
+
+      .upload-row input[type="text"] {
+        background: #fcf8f2;
+        border: 1px solid #dacfc1;
+        padding: 0.6rem 1rem;
+        border-radius: 60px;
+        font-size: 0.9rem;
+        color: #3f3229;
+        width: 150px;
+        transition: 0.2s;
+        font-family: "Quicksand", sans-serif;
+      }
+
+      .upload-row input[type="text"]:focus {
+        outline: none;
+        border-color: #b48d7a;
+        background: #fffcf7;
+      }
+
+      .upload-row button {
+        background: #b48d7a;
+        border: none;
+        color: #fcf8f2;
+        padding: 0.6rem 1.6rem;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 2px 6px rgba(80, 60, 50, 0.2);
+        border: 1px solid #a57a66;
+        font-family: "Quicksand", sans-serif;
+      }
+
+      .upload-row button:hover {
+        background: #9d7a68;
+        transform: scale(0.97);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .upload-row button:active {
+        background: #8c6b5a;
+      }
+
+      .upload-row button i {
+        margin-right: 8px;
+      }
+
+      /* empty state */
+      .empty-message {
+        text-align: center;
+        padding: 2rem 1rem;
+        color: #8f7a6b;
+        font-style: italic;
+        background: #f5ede4;
+        border-radius: 80px;
+        border: 1px dashed #dacfc1;
+        margin: 0.5rem 0;
+      }
+
+      .empty-message i {
+        font-size: 2rem;
+        color: #b48d7a;
+        opacity: 0.7;
+        margin-bottom: 0.3rem;
+      }
+
+      /* footer */
+      .footer-note {
+        margin-top: 2.5rem;
+        font-size: 0.9rem;
+        text-align: center;
+        color: #8b7869;
+        border-top: 1px solid #e6d9cc;
+        padding-top: 1.8rem;
+        letter-spacing: 1px;
+      }
+
+      .footer-note i {
+        color: #b48d7a;
+        margin: 0 4px;
+      }
+
+      /* responsive */
+      @media (max-width: 600px) {
+        .vintage-card {
+          padding: 1.5rem;
+        }
+        .header h1 {
+          font-size: 2.4rem;
+        }
+        .upload-row input[type="file"],
+        .upload-row input[type="text"] {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="vintage-card" id="app">
+      <!-- header -->
+      <div class="header">
+        <h1>
+          <i class="fas fa-crown"></i>
+          Annis · Birthday
+          <i class="fas fa-feather-alt"></i>
+        </h1>
+        <div class="sub">
+          <i class="fas fa-calendar-alt"></i> vintage memories
+        </div>
+        <div class="firebase-badge">
+          <i class="fas fa-database"></i>
+          <span>Firebase · images</span>
+          <i class="fas fa-check-circle"></i>
+        </div>
+      </div>
+
+      <!-- gallery -->
+      <div id="galleryContainer">
+        <!-- dynamic cards will be injected here -->
+      </div>
+
+      <!-- upload form -->
+      <div class="upload-section">
+        <label for="imageUpload">
+          <i class="fas fa-camera-retro"></i> add a vintage moment
+        </label>
+        <div class="upload-row">
+          <input type="file" id="imageUpload" accept="image/*" />
+          <input
+            type="text"
+            id="imageCaption"
+            placeholder="caption…"
+            value="✨ annis"
+          />
+          <button id="uploadBtn"><i class="fas fa-upload"></i> upload</button>
+        </div>
+        <div style="margin-top: 0.6rem; font-size: 0.8rem; color: #7f6b5c">
+          <i class="fas fa-info-circle"></i> images stored in Firebase
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <i class="fas fa-heart" style="color: #c79a84"></i>
+        for Annis · 2026
+        <i class="fas fa-heart" style="color: #c79a84"></i>
+      </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+      // Import Firebase modules
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import {
+        getStorage,
+        ref,
+        uploadBytes,
+        getDownloadURL,
+        listAll,
+        deleteObject,
+      } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+      // ---------- Firebase config (YOUR CONFIG) ----------
+      //  !!! REPLACE WITH YOUR ACTUAL FIREBASE CONFIG !!!
+      const firebaseConfig = {
+        apiKey: "AIzaSyDummyKeyReplaceMeWithYourActualKey",
+        authDomain: "your-project.firebaseapp.com",
+        projectId: "your-project-id",
+        storageBucket: "your-project-id.appspot.com",
+        messagingSenderId: "000000000000",
+        appId: "1:000000000000:web:abcdef123456",
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const storage = getStorage(app);
+      const storageRef = ref(storage, "annis-birthday/"); // folder in bucket
+
+      // DOM elements
+      const galleryEl = document.getElementById("galleryContainer");
+      const fileInput = document.getElementById("imageUpload");
+      const captionInput = document.getElementById("imageCaption");
+      const uploadBtn = document.getElementById("uploadBtn");
+
+      // ---------- render gallery from firebase ----------
+      async function loadGallery() {
+        try {
+          const listRef = ref(storage, "annis-birthday/");
+          const res = await listAll(listRef);
+
+          if (res.items.length === 0) {
+            galleryEl.innerHTML = `
+            <div class="empty-message">
+              <i class="fas fa-images"></i><br>
+              no vintage images yet · upload your first memory 🌸
+            </div>
+          `;
+            return;
+          }
+
+          // build grid
+          let html = '<div class="gallery-grid">';
+          for (const itemRef of res.items) {
+            const url = await getDownloadURL(itemRef);
+            // extract caption from filename (remove extension)
+            const fullName = itemRef.name;
+            const caption =
+              fullName.substring(0, fullName.lastIndexOf(".")) || "annis";
+            html += `
+            <div class="polaroid">
+              <img src="${url}" alt="${caption}" loading="lazy">
+              <span class="caption"><i class="fas fa-tag"></i> ${caption}</span>
+            </div>
+          `;
+          }
+          html += "</div>";
+          galleryEl.innerHTML = html;
+        } catch (error) {
+          console.error("Error loading gallery:", error);
+          galleryEl.innerHTML = `
+          <div class="empty-message" style="background:#f5e3d8; border-color:#c9b2a0;">
+            <i class="fas fa-exclamation-triangle"></i><br>
+            couldn't load images · check Firebase config & rules
+          </div>
+        `;
+        }
+      }
+
+      // ---------- upload image ----------
+      async function uploadImage() {
+        const file = fileInput.files[0];
+        if (!file) {
+          alert("please select an image file 🌿");
+          return;
+        }
+
+        // get caption, fallback
+        let caption = captionInput.value.trim() || "annis";
+        // clean caption for filename (remove special chars)
+        const cleanCaption =
+          caption.replace(/[^a-zA-Z0-9\-_ ]/g, "").slice(0, 40) || "annis";
+
+        // unique filename: timestamp + caption
+        const timestamp = Date.now();
+        const fileExtension = file.name.split(".").pop() || "jpg";
+        const fileName = `${cleanCaption}_${timestamp}.${fileExtension}`;
+
+        const fileRef = ref(storage, `annis-birthday/${fileName}`);
+
+        try {
+          // show uploading state
+          uploadBtn.disabled = true;
+          uploadBtn.innerHTML =
+            '<i class="fas fa-spinner fa-pulse"></i> uploading…';
+
+          await uploadBytes(fileRef, file);
+          // reload gallery
+          await loadGallery();
+
+          // reset inputs
+          fileInput.value = "";
+          captionInput.value = "✨ annis";
+          uploadBtn.disabled = false;
+          uploadBtn.innerHTML = '<i class="fas fa-upload"></i> upload';
+        } catch (error) {
+          console.error("Upload error:", error);
+          alert("upload failed · check Firebase storage permissions");
+          uploadBtn.disabled = false;
+          uploadBtn.innerHTML = '<i class="fas fa-upload"></i> upload';
+        }
+      }
+
+      // ---------- event listeners ----------
+      uploadBtn.addEventListener("click", uploadImage);
+
+      // optional: press Enter in caption triggers upload
+      captionInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          uploadImage();
+        }
+      });
+
+      // ---------- initial load ----------
+      loadGallery();
+
+      // (optional) expose for debugging
+      console.log("🌸 Vintage Annis Birthday · Firebase images");
+    </script>
+  </body>
+</html>

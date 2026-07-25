@@ -1,0 +1,33 @@
+{
+  "entities": {
+    "photos": {
+      "title": "Photos",
+      "description": "Birthday memory photos shared across devices",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "caption": { "type": "string" },
+        "url": { "type": "string" },
+        "date": { "type": "string" },
+        "location": { "type": "string" },
+        "rotation": { "type": "number" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["title", "url"]
+    },
+    "wishes": {
+      "title": "Wishes",
+      "description": "Birthday guest wishes shared across devices",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string" },
+        "message": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "likes": { "type": "number" },
+        "sealColor": { "type": "string" }
+      },
+      "required": ["senderName", "message"]
+    }
+  }
+}

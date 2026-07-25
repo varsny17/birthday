@@ -1,0 +1,6 @@
+{
+  "name": "Anni's Vintage Birthday Card",
+  "description": "A vintage-themed interactive birthday card for Anni featuring password protection, wax-sealed card opening, polaroid photo memories, quotes, candle lighting, and memory box.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
