@@ -3,7 +3,7 @@ import { PhotoMemory, WishQuote, GuestWish } from "../types";
 export const VALID_PASSWORDS = ["270726"];
 
 export const DEFAULT_PHOTOS: PhotoMemory[] = [
-  {
+/*   {
     id: "photo-1",
     url: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80",
     title: "Warm Memories",
@@ -61,7 +61,7 @@ export const DEFAULT_PHOTOS: PhotoMemory[] = [
     date: "Timeless",
     location: "Heart & Soul",
     rotation: 1.2,
-  },
+  }, */
 ];
 
 export const VINTAGE_QUOTES: WishQuote[] = [
